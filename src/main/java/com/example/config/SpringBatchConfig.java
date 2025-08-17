@@ -20,8 +20,6 @@ import org.springframework.transaction.PlatformTransactionManager;
 //@EnableBatchProcessing
 public class SpringBatchConfig {
 
-
-
     @Bean
     public Step step1(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
         return new StepBuilder("step1", jobRepository)
@@ -44,11 +42,13 @@ public class SpringBatchConfig {
                 .name("userItemReader")
                 .resource(new ClassPathResource("users.csv"))
                 .delimited()
+                .delimiter(",")
                 .names("id", "firstName", "lastName", "email")
                 .linesToSkip(1)
                 .fieldSetMapper(new BeanWrapperFieldSetMapper<>() {{
                     setTargetType(User.class);
                 }})
+                .beanMapperStrict(false)
                 .build();
     }
 
