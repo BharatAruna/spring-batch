@@ -16,13 +16,15 @@ public class SpringBatchApplication {
 		SpringApplication.run(SpringBatchApplication.class, args);
 	}
 	@Bean
-	public CommandLineRunner runJob(JobLauncher jobLauncher, Job job) {
+	public CommandLineRunner runJob(JobLauncher jobLauncher, Job job, Job userDbJob) {
 		return args -> {
 			JobParameters jobParameters = new JobParametersBuilder()
 					.addLong("timestamp", System.currentTimeMillis())  // dynamic parameter
 					.toJobParameters();
 
 			jobLauncher.run(job, jobParameters);
+
+			jobLauncher.run(userDbJob, jobParameters);
 		};
 	}
 }

@@ -16,21 +16,14 @@ import org.springframework.batch.test.context.SpringBatchTest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
-import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.Resource;
 import org.springframework.transaction.PlatformTransactionManager;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.List;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBatchTest
 @SpringBootTest
-//@SpringJUnitConfig
-//@ContextConfiguration(classes = { SpringBatchConfig.class })
 @Import(SpringBatchConfig.class)
 public class SpringBatchConfigTest {
     @Autowired
@@ -84,6 +77,7 @@ public class SpringBatchConfigTest {
 
     @Test
     void testJobExecutesSuccessfully() throws Exception {
+        jobLauncherTestUtils.setJob(job);
         JobExecution jobExecution = jobLauncherTestUtils.launchJob();
 
         assertThat(jobExecution.getStatus()).isEqualTo(BatchStatus.COMPLETED);
